@@ -226,7 +226,7 @@ func (this *Downloader) DownloadMerge(ctx context.Context, m3u8Url string, conn 
 		if this.GetFragCount() == 0 {
 			fs.Delete(this.tspartFilename)
 		} else {
-			inter.FfmpegMerge(this.tspartFilename, filename+FileExt, false)
+			inter.FfmpegMerge(this.tspartFilename, filename, false)
 		}
 	}
 }

@@ -18,7 +18,7 @@ var (
 
 func FfmpegMerge(in, out string, fixts bool) {
 	LogMsg(false, fmt.Sprintf("merge %v file by ffmpeg", out))
-	cmdarg := []string{"-y", "-i", in, "-c", "copy"}
+	cmdarg := []string{"-y", "-i", in, "-f", "mp4", "-c", "copy"}
 	if fixts {
 		// cmdarg = append(cmdarg, "-bsf", "setts=ts=TS-STARTPTS")
 		cmdarg = append(cmdarg, "-fps_mode", "auto")
@@ -66,7 +66,7 @@ type FfmpegMeta struct {
 
 func FfmpegMetadata(video string, meta FfmpegMeta) {
 	outfile := getTempFileName(video)
-	cmdarg := []string{"-y", "-i", video}
+	cmdarg := []string{"-y", "-i", video, "-f", "mp4"}
 	if meta.Title != "" {
 		cmdarg = append(cmdarg, "-metadata", "title=\""+meta.Title+"\"")
 	}
@@ -101,7 +101,7 @@ func getTempFileName(origFileName string) string {
 
 func FfmpegFastStartMp4(video string) {
 	outfile := getTempFileName(video)
-	cmdarg := []string{"-y", "-i", video, "-c", "copy", "-movflags", "+faststart", outfile}
+	cmdarg := []string{"-y", "-i", video, "-f", "mp4", "-c", "copy", "-movflags", "+faststart", outfile}
 	var cmd *exec.Cmd = exec.Command(ffmpegName, cmdarg...)
 	LogMsg(false, cmd.String())
 	err := cmd.Run()
@@ -119,6 +119,7 @@ func FfmpegAttachThumbnail(video, img string, disposition int) {
 	LogMsg(false, "attach cover image to video")
 	outfile := getTempFileName(video)
 	cmdarg := []string{"-y", "-i", video, "-i", img,
+		"-f", "mp4",
 		"-map", "0", "-map", "1",
 		fmt.Sprintf("-disposition:v:%d", disposition), "attached_pic",
 		"-c", "copy",

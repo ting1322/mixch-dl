@@ -11,6 +11,7 @@ type IFs interface {
 	Exist(filename string) bool
 	Create(filename string) (io.WriteCloser, error)
 	Delete(filename string)
+	Rename(src string, dest string)
 }
 
 type Fs struct {
@@ -43,4 +44,10 @@ func (this Fs) Create(filename string) (io.WriteCloser, error) {
 func (this Fs) Delete(filename string) {
 	LogMsg(true, fmt.Sprintf("DELETE: %v", filename))
 	os.Remove(filename)
+}
+
+func (this Fs) Rename(src string, dest string) {
+	LogMsg(true, fmt.Sprintf("RENAME: %v to %v", src, dest))
+	os.Rename(src, dest)
+
 }

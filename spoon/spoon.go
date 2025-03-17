@@ -220,14 +220,14 @@ func (this *Spoon) Download(ctx context.Context, netconn inter.INet, fio inter.I
 		return inter.ErrNolive
 	}
 
-	videoCount, err := inter.FfprobeVideoCount(filename + m3u8.FileExt)
+	videoCount, err := inter.FfprobeVideoCount(filename)
 	if err != nil {
 		inter.LogMsg(false, "error: cannot get video stream count from mp4 file")
 		videoCount = 1
 	}
 	coverFile := <-coverCh
 	if coverFile != "" {
-		inter.FfmpegAttachThumbnail(filename+m3u8.FileExt, coverFile, videoCount)
+		inter.FfmpegAttachThumbnail(filename, coverFile, videoCount)
 	}
 	if this.title != "" && this.Name != "" {
 		meta := inter.FfmpegMeta{
@@ -236,9 +236,11 @@ func (this *Spoon) Download(ctx context.Context, netconn inter.INet, fio inter.I
 		if EmbedTitle {
 			meta.Title = this.title
 		}
-		inter.FfmpegMetadata(filename+m3u8.FileExt, meta)
+		inter.FfmpegMetadata(filename, meta)
 	}
-	inter.FfmpegFastStartMp4(filename + m3u8.FileExt)
+	inter.FfmpegFastStartMp4(filename)
+	fio.Rename(filename, filename+m3u8.FileExt)
+
 	if cs != nil {
 		generateHtml(filename + m3u8.FileExt)
 	}
