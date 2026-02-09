@@ -3,6 +3,7 @@
 package inter
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -19,12 +20,11 @@ func importCookie(client *http.Client, baseurl string) {
 		LogMsg(false, fmt.Sprintf("setting cookie, parse base url with error: %v", err))
 		return
 	}
-	cookies := kooky.ReadCookies(kooky.Valid, kooky.DomainHasSuffix(burl.Host))
-	LogMsg(false, fmt.Sprintf("load cookies from browser, found: %v", len(cookies)))
+	cookies := kooky.TraverseCookies(context.TODO(), kooky.Valid, kooky.DomainHasSuffix(burl.Host))
+	hcookies := make([]*http.Cookie, 0, 10)
+	for cookie := range cookies {
 
-	hcookies := make([]*http.Cookie, len(cookies))
-	for idx, c := range cookies {
-		hcookies[idx] = &c.Cookie
+		hcookies = append(hcookies, &cookie.Cookie)
 	}
 	client.Jar.SetCookies(burl, hcookies)
 }
