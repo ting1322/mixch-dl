@@ -34,5 +34,6 @@ jobs:
         prerelease: true
         title: "Development Build"
         files: |
-          mixch-dl-linux-x86-64.zip
-          mixch-dl-windows-x86-64.zip
+          mixch-dl-windows-x86_64.zip
+          mixch-dl-linux-arm64.zip
+          mixch-dl-linux-x86_64.zip

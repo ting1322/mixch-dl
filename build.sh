@@ -15,8 +15,13 @@ go test mixch-dl/mixch \
 
 go build -o mixch-dl -ldflags "-X main.programVersion=$ver"
 
-zip mixch-dl-linux-x86-64.zip mixch-dl
+zip mixch-dl-linux-x86_64.zip mixch-dl
 
 GOOS=windows go build -o mixch-dl.exe -ldflags "-X main.programVersion=$ver"
 
-zip mixch-dl-windows-x86-64.zip mixch-dl.exe
+zip mixch-dl-windows-x86_64.zip mixch-dl.exe
+
+rm mixch-dl
+GOOS=linux GOARCH=arm64 go build -o mixch-dl -ldflags "-X main.programVersion=$ver"
+
+zip mixch-dl-linux-arm64.zip mixch-dl
