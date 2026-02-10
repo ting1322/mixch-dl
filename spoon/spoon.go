@@ -204,7 +204,7 @@ func (this *Spoon) Download(ctx context.Context, netconn inter.INet, fio inter.I
 		if strings.Contains(urlText, "/prerole/media") {
 			return true
 		}
-		match, err := regexp.MatchString("/silent_[0-9]+.ts", urlText)
+		match, err := regexp.MatchString("silent_[0-9]+\\.ts$", urlText)
 		if err != nil {
 			fmt.Println("spoon.go:ignorePattern", err)
 		}
