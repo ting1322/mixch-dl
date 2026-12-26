@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ting1322/chat-player/pkg/cplayer"
+	"github.com/ting1322/chat-player/src"
 )
 
 type jmap = map[string]any

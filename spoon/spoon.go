@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ting1322/chat-player/pkg/cplayer"
+	"github.com/ting1322/chat-player/src"
 )
 
 var DownloadChatRoom bool
