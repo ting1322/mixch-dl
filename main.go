@@ -47,7 +47,7 @@ func main() {
 	flag.StringVar(&pass, "pass", "", "password for twitcasting")
 	flag.BoolVar(&loopAtFinish, "loop", false, "continue run even if download finish")
 	flag.BoolVar(&argVersion, "version", false, "show program version and exit.")
-	flag.BoolVar(&inter.AutoLoadCookie, "cookies-from-browser", false, "do not load cookie from browser. (default enable)")
+	flag.BoolVar(&inter.AutoLoadCookie, "cookies-from-browser", false, "load cookies from browsers (default disabled)")
 	flag.BoolVar(&inter.JsonOutput, "json", false, "output message with json format")
 	flag.StringVar(&m3u8.PreferFmt, "prefer-fmt", "", "prefer audio only format")
 	flag.BoolVar(&spoon.DownloadChatRoom, "spoon-chat", true, "downlaod spoon chat room (default true, disable by -spoon-chat=false")
