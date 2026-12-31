@@ -21,10 +21,23 @@ func importCookie(client *http.Client, baseurl string) {
 		return
 	}
 	cookies := kooky.TraverseCookies(context.TODO(), kooky.Valid, kooky.DomainHasSuffix(burl.Host))
-	hcookies := make([]*http.Cookie, 0, 10)
-	for cookie := range cookies {
+	if skipped := applyBrowserCookies(client.Jar, burl, cookies); skipped > 0 {
+		// Do not log raw errors: some may include cookie data.
+		LogMsg(false, fmt.Sprintf("browser cookie import: skipped %d failed or nil entries", skipped))
+	}
+}
 
+// applyBrowserCookies preserves valid entries even if a browser store fails.
+func applyBrowserCookies(jar http.CookieJar, burl *url.URL, cookies kooky.CookieSeq) int {
+	hcookies := make([]*http.Cookie, 0, 10)
+	skipped := 0
+	for cookie, err := range cookies {
+		if err != nil || cookie == nil {
+			skipped++
+			continue
+		}
 		hcookies = append(hcookies, &cookie.Cookie)
 	}
-	client.Jar.SetCookies(burl, hcookies)
+	jar.SetCookies(burl, hcookies)
+	return skipped
 }
