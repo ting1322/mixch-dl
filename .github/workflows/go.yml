@@ -5,8 +5,10 @@ name: Go
 
 on:
   push:
-    tags:
+    branches:
       - '**'
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
@@ -27,6 +29,7 @@ jobs:
       run: ./build.sh
 
     - name: Publish release
+      if: github.ref_type == 'tag'
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
